@@ -48,7 +48,7 @@ All Project Works follow the same sequence of six assignments, applied to their 
 
 ## How to Use the Exercises
 
-1. Complete the steps in [`Setup/`](../Setup/) to install R, RStudio, the R packages and the Python environment.
+1. Install R, RStudio, the R packages and the Python environment.
 2. Download the repository and open the `Project Work.qmd` file of your group in **RStudio**.
 3. Check that the dataset is in the `data/` folder next to the notebook: the notebook imports it with a relative path (e.g., `read_csv("data/Reviews.csv")`).
 4. Run the code progressively, read the outputs and complete the empty code chunks marked **"Now it's your turn"**.
