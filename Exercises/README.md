@@ -11,8 +11,7 @@ Each group (2–4 participants) works on **one Project Work** for the whole cour
 | 1 | **Marketing & Consumer Behaviour** | Online reviews of smartphones (Amazon) | 67,986 reviews |
 | 2 | **Human Resource Management** | AI-related job postings (LinkedIn) | 3,169 job postings |
 | 3 | **Technology & Innovation Management** | Chatbot patents (USPTO, PatentsView) | 2,101 patents |
-| 4 | **Organizational Behaviour** | Tweets on ChatGPT and creativity (user-generated data) | large corpus, sampled in the notebook |
-| 5 | **Strategy & Sustainability** | Scientific publications on circular economy and innovation (Scopus) | 3,275 articles |
+| 4 | **Strategy & Sustainability** | Scientific publications on circular economy and innovation (Scopus) | 3,275 articles |
 
 You can also work on **your own data** using [`Own Project Template.qmd`](Own%20Project%20Template.qmd): please talk to the instructors on Day 1.
 
