@@ -38,7 +38,7 @@ The course runs over **two days**. Sessions marked with a red dot are **hands-on
 
 ## Getting Started
 
-1. **Before the course**, follow the instructions in [`Setup/`](Setup/) to install R, RStudio, the required R packages and the Python environment, then run `Setup/check_setup.R`.
+1. **Before the course**, follow the instructions in [`Setup/`](https://github.com/VItoGiordano94/Text-Analysis-and-LLMs-for-Management-Research-CUNEF/blob/main/How%20to%20Prepare%20-%20Text%20Analysis%20and%20LLMs%20for%20Management%20Research.pdf) to install R, RStudio, the required R packages and the Python environment, then run `Setup/check_setup.R`.
 2. **Download the repository**: click the green **Code** button → **Download ZIP** (or clone it with `git clone`), and unzip it in a folder on your laptop.
 3. Open the file `Text-Analysis-and-LLMs-for-Management-Research-CUNEF.Rproj` in RStudio.
 4. During the hands-on sessions, open the `Project Work.qmd` notebook of the case assigned to your group in [`Exercises/Project Works/`](Exercises/Project%20Works/).
