@@ -33,7 +33,7 @@ The course combines **interactive lectures**, connecting management research que
 The course runs over **two days**. Sessions marked with a red dot are **hands-on sessions** (5 hours in total), where participants work in groups on the Project Works.
 
 <p align="center">
-  <img src="[Agenda.jpg](https://github.com/VItoGiordano94/Text-Analysis-and-LLMs-for-Management-Research-CUNEF/blob/main/Programme%20framed%20-%20Text%20Analysis%20and%20LLMs%20for%20Management%20Research.png)" alt="Programme of the course Text Analysis and Large Language Models for Management Research" width="700">
+  <img src="Programme%20framed%20-%20Text%20Analysis%20and%20LLMs%20for%20Management%20Research.png" alt="Programme of the course" width="700">
 </p>
 
 ## Repository Structure
