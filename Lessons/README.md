@@ -10,8 +10,8 @@ This folder contains the PDF slides of the lectures of the course **Text Analysi
 | 4 | Traditional Text Analysis | Text Similarity | 1 |
 | 5 | Traditional Text Analysis | Topic Modelling | 2 |
 | 6 | Traditional Text Analysis | Text Classification | 2 |
-| 7 | Text Analysis with Transformers | Introduction to Large Language Models: Transformers | 2 |
-| 8 | Rigour | Rigorous Text Analysis in Management | 2 |
+| 7 | Traditional Text Analysis | Introduction to Large Language Models: Transformers | 2 |
+| 8 | Traditional Text Analysis | Rigorous Text Analysis in Management | 2 |
 
 The code shown in the slides can be run with the packages listed in [`Setup/`](../Setup/).
 
