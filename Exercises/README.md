@@ -4,19 +4,6 @@ This folder contains the **exercises**, the **dataset** and the **notebook** use
 
 The exercises help participants apply the concepts and methods introduced during the lessons. They give hands-on experience with the main stages of a text-analysis project, from importing and preparing textual data to applying analytical methods and interpreting the results.
 
-## Folder Content
-
-```
-Exercises/
-├── Text Modelling Exercises/
-│   ├── Exercises.pptx                           → instructions of the exercises
-│   └── Tweet on Generative AI - Exercise.pdf    → the 64 tweets to be analysed (2 pages)
-└── Project Works/
-    └── [1] Marketing - Smartphone Reviews/
-        ├── Project Work.qmd                     → notebook with the four assignments
-        └── data/smartphone_reviews.csv          → Amazon reviews of smartphones
-```
-
 ## Text Modelling Exercises
 
 Short **paper-based exercises** on a set of 64 tweets about Generative AI (`Tweet on Generative AI - Exercise.pdf`), presented in the lesson *Natural Language Processing Tasks*. They are carried out without code, to experience first-hand the choices behind manual annotation before automating them.
