@@ -1,60 +1,61 @@
 # Exercises
 
-This folder contains the **exercises**, **datasets** and **notebooks** used during the hands-on sessions of the course **Text Analysis and Large Language Models for Management Research** at **CUNEF Universidad**, delivered by the DETAILLs Research Lab (University of Pisa).
+This folder contains the **exercises**, the **dataset** and the **notebook** used during the hands-on sessions of the course **Text Analysis and Large Language Models for Management Research** at **CUNEF Universidad** (16–17 December 2026), delivered by the DETAILLs Lab (University of Pisa).
 
 The exercises help participants apply the concepts and methods introduced during the lessons. They give hands-on experience with the main stages of a text-analysis project, from importing and preparing textual data to applying analytical methods and interpreting the results.
 
+## Folder Content
+
+```
+Exercises/
+├── Text Modelling Exercises/
+│   ├── Exercises.pptx                           → instructions of the exercises
+│   └── Tweet on Generative AI - Exercise.pdf    → the 64 tweets to be analysed (2 pages)
+└── Project Works/
+    └── [1] Marketing - Smartphone Reviews/
+        ├── Project Work.qmd                     → notebook with the four assignments
+        └── data/smartphone_reviews.csv          → Amazon reviews of smartphones
+```
+
 ## Text Modelling Exercises
 
-Two short **paper-based exercises** on a sample of tweets about Generative AI (`Tweet on Generative AI - Exercise.pdf`). They are carried out without code, to experience first-hand the choices and difficulties behind manual annotation before automating them.
+Short **paper-based exercises** on a set of 64 tweets about Generative AI (`Tweet on Generative AI - Exercise.pdf`), presented in the lesson *Natural Language Processing Tasks*. They are carried out without code, to experience first-hand the choices behind manual annotation before automating them.
 
-- **Exercise #1 – Sentiment classification** (20 minutes): classify each tweet as **positive**, **negative** or **neutral** depending on its tone.
-- **Exercise #2 – Topic identification**: analyse the content of the tweets and identify the **main topics** covered across the whole set. The same tweet can cover more than one topic.
+- **Exercise #1 – Sentiment classification** (15 minutes): classify each tweet as **positive**, **negative** or **neutral** depending on its tone.
+- **Exercise #2 – Topic identification** (15 minutes): identify the **main topics** covered across the whole set of tweets. The same tweet can cover more than one topic.
+- **Exercise #3 – Token classification** (15 minutes): identify the **tasks that ChatGPT can perform** by labelling the words that describe them.
 
-The instructions are in `Exercises.pptx`.
+## Project Work – Smartphone Reviews
 
-## Project Works
+All participants work on the **same dataset**: Amazon user reviews of smartphones of the top 10 brands (ASUS, Apple, Google, HUAWEI, Motorola, Nokia, OnePlus, Samsung, Sony, Xiaomi), downloaded from [Kaggle](https://www.kaggle.com/datasets/grikomsn/amazon-cell-phones-reviews). The file `smartphone_reviews.csv` contains 67,986 reviews with their **title**, **body** and **rating**, plus metadata such as product name, date and helpful votes.
 
-Each group works on **one Project Work** during the hands-on sessions. Every Project Work applies Natural Language Processing (NLP) techniques to a real-world management problem and guides participants through a complete text-analysis workflow.
-
-| # | Project Work | Textual source | Dataset |
-|:-:|---|---|---|
-| 1 | **New Product Development** – Smartphone Reviews | Amazon user reviews of smartphones of the top 10 brands ([Kaggle](https://www.kaggle.com/datasets/grikomsn/amazon-cell-phones-reviews)) | `Reviews.csv` – 67,986 reviews |
-| 2 | **Skills Forecasting** – AI Job Postings | LinkedIn job postings related to Artificial Intelligence, 2023–2024 ([Kaggle](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings)) | `postings_AI.csv` – 3,169 job postings |
-| 3 | **Technology Mapping** – Chatbot Patents | Titles and abstracts of chatbot patents, collected with the R package PatentsView | `Chatbot Patents.csv` – 2,101 patents |
-| 4 | **Innovation Practices** – Circular Economy Articles | Titles, abstracts and keywords of scientific articles on circular economy and innovation (Scopus) | `Paper Circula economy and Innovation.csv` – 3,275 articles |
-
-### Assignments
-
-All Project Works follow the same sequence of six assignments, applied to their own case study:
+The notebook `Project Work.qmd` guides you through **four assignments**:
 
 | Assignment | Task | Methods |
 |:-:|---|---|
-| **1** | Text pre-processing | Tokenization, Part-of-Speech tagging, stop-word removal, lemmatization or stemming; word, bigram and noun frequencies |
-| **2** | Topic modelling | Extraction, visualisation and interpretation of the main topics |
-| **3** | Semantic similarity | Sentence embeddings and cosine similarity to find the most similar documents |
-| **4** | Sentiment analysis | Classification of documents or sentences as positive, negative or neutral; most positive and most negative texts |
-| **5** | Information extraction | Gazetteer-based Named Entity Recognition (smartphone components, skills, technologies or innovation practices) |
-| **6** | Mining insights from textual data | Choose one research question and design (and, if time allows, implement) the analysis combining the previous methods |
+| **1** | Text Pre-processing | Tokenization, Part-of-Speech tagging, stop-word removal, lemmatization or stemming; word, bigram and noun frequencies |
+| **2** | Semantic Similarity | Sentence embeddings and cosine similarity to find the most similar reviews |
+| **3** | Topic Modelling | Extraction, visualisation and interpretation of the main topics in the reviews |
+| **4** | Sentiment Analysis | Classification of reviews as positive, negative or neutral; most positive and most negative reviews; comparison with star ratings |
 
 ### Hands-on sessions
 
-| Session | Activity |
+| Session | Assignment |
 |---|---|
-| **Day 1** · 11.30 – 13.00 · Project Work Presentation and Text Preprocessing | Presentation of the Project Works · Assignment 1 |
-| **Day 1** · 16.30 – 17.30 · Topic Modelling | Assignment 2 |
-| **Day 2** · 15.00 – 16.30 · Topic Modelling and Text Classification | Assignments 3, 4 and 5 |
-| **Day 2** · 17.00 – 18.00 · Large Language Models | Assignment 6 |
+| **Day 1** · 11.30 – 13.00 · Project Work Presentation and Text Preprocessing | **1** – Text Pre-processing |
+| **Day 1** · 16.30 – 17.30 · Text Similarity | **2** – Semantic Similarity |
+| **Day 2** · 15.00 – 16.30 · Topic Modelling | **3** – Topic Modelling |
+| **Day 2** · 17.00 – 18.00 · Text Classification | **4** – Sentiment Analysis |
 
-## How to Use the Exercises
+## How to Use the Notebook
 
-1. Install R, RStudio, the R packages and the Python environment.
-2. Download the repository and open the `Project Work.qmd` file of your group in **RStudio**.
-3. Check that the dataset is in the `data/` folder next to the notebook: the notebook imports it with a relative path (e.g., `read_csv("data/Reviews.csv")`).
-4. Run the code progressively, read the outputs and complete the empty code chunks marked **"Now it's your turn"**.
+1. Complete the steps in [`Setup/`](../Setup/) to install R, RStudio, the R packages and the Python environment.
+2. Download the repository and open `Project Works/[1] Marketing - Smartphone Reviews/Project Work.qmd` in **RStudio**.
+3. Check that `smartphone_reviews.csv` is in the `data/` folder next to the notebook: the notebook imports it with a relative path (`read_csv("data/smartphone_reviews.csv")`).
+4. Run the code progressively and complete the empty code chunks marked **"Now it's your turn"**, using the code shown in the lessons.
 5. Interpret the results in light of the case study.
 
-Participants are encouraged to modify the code, test alternative parameters and adapt the exercises to their own research questions and datasets.
+Participants are encouraged to modify the code, test alternative parameters and adapt the assignments to their own research questions and datasets.
 
 ## Use of the Materials
 
