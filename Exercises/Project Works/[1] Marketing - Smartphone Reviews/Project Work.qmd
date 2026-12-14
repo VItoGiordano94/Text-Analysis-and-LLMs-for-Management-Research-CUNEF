@@ -1,386 +1,144 @@
 ---
-title: "Project Work 1: Marketing — Smartphone Reviews"
+title: "Project Work: Smartphone User Reviews"
 subtitle: "Text Analysis and Large Language Models for Management Research · CUNEF Universidad"
 format: html
 editor: visual
-execute:
-  warning: false
-  message: false
 ---
 
-## About this Project Work
+## Project Work
 
-This notebook guides your group through the hands-on sessions of the course **Text Analysis and Large Language Models for Management Research**, delivered by the DETAILLs Research Lab (University of Pisa) at **CUNEF Universidad**.
+This notebook presents the project work developed as part of the course **"Text Analysis and Large Language Models for Management Research"**, held on **16–17 December 2026** at **CUNEF Universidad** (Madrid). The course is delivered by **Vito Giordano** and **Filippo Chiarello** (DETAILLs Lab, University of Pisa).
 
-You will follow the full pipeline of a text-analysis study in **marketing and consumer behaviour**: from the research question and the theoretical construct, to text preprocessing, measurement with traditional NLP methods and with transformers and LLMs, and finally validation and reporting.
+The objective of this notebook is to provide guidelines in the application of **Natural Language Processing (NLP)** techniques to management research questions, as introduced and practiced during the course. It includes the **assignments** covered throughout the **hands-on sessions**.
 
-| Hands-on session | Assignments |
+By applying the methods discussed in class to a real-world case study, this work aims to demonstrate how textual data can be used to extract insights relevant to **management research** and decision-making.
+
+## Case Study: Smartphone User Reviews
+
+In the context of product design and development, understanding **customer needs and preferences** is a crucial factor in ensuring market success. During the development phase, companies must be able to gather and process detailed information about consumer desires and expectations in order to create products that effectively meet those needs. This is especially true in a highly competitive market such as that of **smartphones**, where companies must respond quickly to consumer preferences and constantly evolving technological trends.
+
+An important source of data for analyzing customer needs comes from **user reviews on e-commerce platforms** like Amazon. These reviews, often rich in detail, provide direct insight into user experiences, highlighting both the strengths and weaknesses of products. Analyzing this content allows companies to identify the most valued and useful product features, as well as pinpoint potential weaknesses or areas for improvement.
+
+The hands-on component of this project is organized into **four assignments**, each focusing on a specific aspect of text analysis applied to **user reviews of smartphones on e-commerce platforms**:
+
+-   **Assignment 1**: *Text Pre-processing of User Reviews on Smartphones*
+
+-   **Assignment 2**: *Semantic Similarity of Smartphone User Reviews*
+
+-   **Assignment 3**: *Topic Modelling on User Reviews*
+
+-   **Assignment 4**: *Sentiment Analysis on User Reviews*
+
+| Hands-on session | Assignment |
 |---|---|
-| Day 1 · 11.30 – 13.00 | **0** Research design · **1** Text preprocessing |
-| Day 1 · 16.30 – 17.30 | **2** Topic modelling |
-| Day 2 · 15.00 – 16.30 | **3** Text classification (dictionary-based and transformer-based) |
-| Day 2 · 17.00 – 18.00 | **4** LLM-assisted annotation and validation · **5** Rigour and reporting |
+| Day 1 · 11.30 – 13.00 · Project Work Presentation and Text Preprocessing | 1 – Text Pre-processing |
+| Day 1 · 16.30 – 17.30 · Text Similarity | 2 – Semantic Similarity |
+| Day 2 · 15.00 – 16.30 · Topic Modelling | 3 – Topic Modelling |
+| Day 2 · 17.00 – 18.00 · Text Classification | 4 – Sentiment Analysis |
 
-Parts marked **✍️ Now it's your turn** are for your group. Starter code is provided: run it, read the output, then modify it.
+## The Dataset
 
-## Case Study: Online Reviews of Smartphones
+The dataset was downloaded directly from Kaggle at the following link:
 
-Online reviews are one of the richest sources of **user-generated data** for marketing research. Consumers describe their experience with a product in their own words, revealing which **attributes** drive satisfaction or dissatisfaction, which **needs** are not met, and how they **evaluate** brands. Compared to surveys, reviews are unsolicited and available at scale, but they are also self-selected and noisy: a good test case to discuss what text can and cannot measure.
+https://www.kaggle.com/datasets/grikomsn/amazon-cell-phones-reviews
 
-### Data
+The dataset contains descriptions of various smartphones along with consumer reviews. It includes only the top 10 smartphone brands: ASUS, Apple, Google, HUAWEI, Motorola, Nokia, OnePlus, Samsung, Sony, and Xiaomi.
 
-The dataset was downloaded from Kaggle (<https://www.kaggle.com/datasets/grikomsn/amazon-cell-phones-reviews>). It contains **67,986 Amazon reviews** of smartphones of the 10 main brands (ASUS, Apple, Google, HUAWEI, Motorola, Nokia, OnePlus, Samsung, Sony, Xiaomi). For each review: **title**, **body** and **rating** (1–5 stars), plus metadata such as product name (`name`), `date`, `verified` purchase and `helpfulVotes`.
+The resulting dataset is stored in a **CSV file** and includes:
+
+-   The **title**, **body**, and **rating** of each user review;
+
+-   **Metadata**, such as asin, name, date, and helpful votes.
 
 ```{r}
 library(tidyverse)
-library(tidytext)
 
+# Import Data
 smartphone_reviews <- read_csv("data/smartphone_reviews.csv")
+
+# Have a glimpse in the dataset
 glimpse(smartphone_reviews)
 
-corpus <- smartphone_reviews |>
-  mutate(doc_id = as.character(row_number()),
-         text = str_squish(paste(replace_na(title, ""), replace_na(body, "")))) |>
-  filter(str_length(text) > 20) |>
-  select(doc_id, text, name, rating, date, verified, helpfulVotes)
+# Main Variables
+smartphone_reviews |>
+  select(asin, name, rating, date, title, body, helpfulVotes) |>
+  head(7)
 ```
 
-All the following code works on the `corpus` table, which has one row per document, a `doc_id`, the `text`, and the metadata listed above.
-
-## Assignment 0: Research Design — from Question to Textual Evidence
-
-Before touching the data, a text-analysis study needs a clear link between the **research question**, the **theoretical construct** you want to measure, and the **textual evidence** that can capture it.
-
-Examples of research questions for this case:
-
-1. Which product attributes drive customer satisfaction and dissatisfaction?
-2. When do the star rating and the text of a review diverge, and what does this tell us about rating-based measures of satisfaction?
-3. Which latent customer needs emerge from reviews, and how could they inform new product development?
-
-Examples of constructs: *customer satisfaction*, *perceived quality*, *product attribute salience*, *customer needs*.
-
-**✍️ Now it's your turn** — Choose (or adapt) **one** research question and complete the table. You will present it to the class at the start of the hands-on session.
-
-| Element | Your answer |
-|---|---|
-| Research question | |
-| Construct(s) and definition | |
-| Why is this text a good source of evidence for the construct? | |
-| Unit of analysis (word, sentence, document, author, firm, year…) | |
-| Sample and possible selection biases | |
-| Text-analysis method(s) you plan to use | |
-| How will you validate the measure? | |
-
-## Assignment 1: Text Preprocessing and Exploration
-
-The goal is to **explore the textual content** and prepare it for the analysis: tokenisation, stop-word removal, lemmatisation and Part-of-Speech (PoS) tagging, word and bigram frequencies.
-
-We work on a random sample to keep computation fast; the seed makes the sample **reproducible**.
+The dataset contains more than 67,000 reviews. Some of the techniques used in the next assignments (e.g., Part-of-Speech tagging, transformers) can be slow on a laptop: work on a **random sample** of reviews, and fix the seed so that your results are **reproducible**.
 
 ```{r}
+# Create a reproducible sample of reviews with a unique identifier
 set.seed(123)
-n_docs <- 2000
-corpus_sample <- corpus |> slice_sample(n = min(n_docs, nrow(corpus)))
 
-# Tokenisation and stop-word removal
-custom_stopwords <- c("phone", "phones", "product", "amazon", "star", "stars", "review")
-
-tokens <- corpus_sample |>
-  unnest_tokens(word, text) |>
-  anti_join(stop_words, by = "word") |>
-  filter(!word %in% custom_stopwords, !str_detect(word, "^[0-9]+$"))
-
-# Most frequent words
-tokens |> count(word, sort = TRUE) |> head(20)
-
-# Most frequent bigrams
-corpus_sample |>
-  unnest_tokens(bigram, text, token = "ngrams", n = 2) |>
-  separate(bigram, into = c("w1", "w2"), sep = " ") |>
-  filter(!is.na(w1), !w1 %in% stop_words$word, !w2 %in% stop_words$word) |>
-  count(w1, w2, sort = TRUE) |>
-  head(20)
+reviews_sample <- smartphone_reviews |>
+  filter(!is.na(body)) |>
+  mutate(review_id = row_number()) |>
+  slice_sample(n = 1000)
 ```
 
-Lemmatisation and PoS tagging with **UDPipe** (the English model is downloaded the first time, about 16 MB):
+## Assignment 1: *Text Pre-processing of User Reviews on Smartphones*
 
-```{r}
-library(udpipe)
+The main goal of this assignment is to **explore and analyze the textual content** of user reviews on smartphones, focusing specifically on word count and Part-of-Speech (PoS) tagging.
 
-model_dir <- "../../../models"
-dir.create(model_dir, showWarnings = FALSE)
-model_file <- list.files(model_dir, pattern = "^english-ewt.*\\.udpipe$", full.names = TRUE)
-if (length(model_file) == 0) {
-  model_file <- udpipe_download_model(language = "english-ewt", model_dir = model_dir)$file_model
-}
-ud_model <- udpipe_load_model(model_file[1])
+To conduct this analysis, you will apply a selection of Natural Language Processing (NLP) techniques introduced in the course: (1) Text Preprocessing (Tokenization, PoS tagging, Stopword removal, Lemmatization or Stemming); and (2) Basic text analysis through word frequency counts and PoS distribution.
 
-annotation <- udpipe_annotate(ud_model, x = corpus_sample$text, doc_id = corpus_sample$doc_id) |>
-  as.data.frame() |>
-  as_tibble()
+This assignment serves as a preliminary exploration of the dataset, aiming to provide initial insights into the structure and linguistic patterns of the user-generated content. It is intended as a first step before moving on to more advanced analyses in the subsequent assignments.
 
-# Distribution of Part-of-Speech tags
-annotation |> count(upos, sort = TRUE)
+*!!! Now it's your turn:*
 
-# Most frequent nouns (lemmatised)
-nouns <- annotation |>
-  filter(upos %in% c("NOUN", "PROPN")) |>
-  mutate(lemma = str_to_lower(lemma)) |>
-  filter(!lemma %in% stop_words$word, !lemma %in% custom_stopwords, str_length(lemma) > 2)
-
-nouns |> count(lemma, sort = TRUE) |> head(20)
-```
-
-**✍️ Now it's your turn** — Which words, bigrams and nouns characterise the reviews? Compare reviews with low (1–2) and high (4–5) ratings. Which preprocessing choices (stop words, lemmas vs. words, nouns only…) matter for **your** research question, and why?
+**Assignment 1** – Perform a word count to identify the most frequent terms, then extract the most common bigrams and apply Part-of-Speech (PoS) tagging to identify the most frequent nouns, gaining an initial overview of the smartphone user reviews.
 
 ```{r}
 
 ```
 
-## Assignment 2: Topic Modelling
+## Assignment 2: *Semantic Similarity of Smartphone User Reviews*
 
-The goal is to uncover the **latent themes** in the corpus with **Latent Dirichlet Allocation (LDA)** and to interpret them in light of your construct.
+Building on the insights gained from **Assignment 1**, this assignment focuses on analyzing the **semantic similarity** between reviews.
 
-```{r}
-library(topicmodels)
+The goal is to identify reviews that describe similar experiences by measuring the similarity of their sentence embeddings using **cosine similarity**. This helps us discover **recurring user needs, product features, and issues**, even when reviewers use different vocabulary to express the same concept.
 
-# Document-term matrix built on the lemmatised nouns of Assignment 1
-dtm <- nouns |>
-  count(doc_id, lemma) |>
-  cast_dtm(document = doc_id, term = lemma, value = n)
+In this assignment you will: (1) Generate sentence embeddings for the review texts; (2) Compute the semantic similarity between reviews using cosine similarity; (3) Identify the pairs of reviews with the highest semantic similarity; (4) Examine whether the most similar reviews describe the same smartphone feature, issue, or user need.
 
-k <- 6   # number of topics: try different values!
-lda_model <- LDA(dtm, k = k, control = list(seed = 123))
+*!!! Now it's your turn:*
 
-# Most representative terms per topic
-top_terms <- tidy(lda_model, matrix = "beta") |>
-  group_by(topic) |>
-  slice_max(beta, n = 10) |>
-  ungroup()
-
-top_terms |>
-  mutate(term = reorder_within(term, beta, topic)) |>
-  ggplot(aes(beta, term, fill = factor(topic))) +
-  geom_col(show.legend = FALSE) +
-  facet_wrap(~ topic, scales = "free") +
-  scale_y_reordered() +
-  labs(x = "beta (probability of the term in the topic)", y = NULL)
-
-# Most representative documents per topic: read them to label the topics
-doc_topics <- tidy(lda_model, matrix = "gamma")
-
-doc_topics |>
-  group_by(topic) |>
-  slice_max(gamma, n = 3) |>
-  ungroup() |>
-  left_join(corpus_sample, by = c("document" = "doc_id")) |>
-  select(topic, gamma, text)
-```
-
-Optional — choosing the number of topics with `ldatuning` (it can take a few minutes):
-
-```{r}
-#| eval: false
-library(ldatuning)
-FindTopicsNumber(dtm, topics = 2:12, metrics = c("CaoJuan2009", "Deveaud2014"),
-                 method = "Gibbs", control = list(seed = 123)) |>
-  FindTopicsNumber_plot()
-```
-
-**✍️ Now it's your turn** — Run the topic model separately on positive and negative reviews: which attributes emerge in each group? Label each topic and discuss: are the topics stable if you change `k` or the seed?
+**Assignment 2** – Apply semantic similarity to the smartphone user reviews, identify the most semantically similar review pairs, and discuss whether they describe the same customer need, product feature, or user experience.
 
 ```{r}
 
 ```
 
-## Assignment 3: Text Classification — Dictionaries and Transformers
+## Assignment 3: *Topic Modelling on User Reviews*
 
-Now you **measure** your construct by assigning categories to the documents, comparing a traditional approach (dictionaries) with a transformer-based approach (zero-shot classification).
+After measuring how similar reviews are to each other, the focus of this task shifts to uncovering the **main themes** discussed across the whole set of reviews through **topic modelling**.
 
-### 3a. Dictionary-based measures
+The goal of this assignment is to uncover the **main themes and concerns** expressed by consumers by applying topic modelling techniques to the review texts. This will allow you to identify recurring topics, understand user priorities, and highlight which product features or issues are most frequently discussed.
 
-A general-purpose **sentiment dictionary** (AFINN, from −5 to +5):
+Use the cleaned and preprocessed data from Assignment 1 to: (1) Apply topic modelling to detect dominant topics in the reviews; (2) Show the most representative words for each topic; and (3) Interpret and label each topic based on them.
 
-```{r}
-sentiment_doc <- tokens |>
-  inner_join(get_sentiments("afinn"), by = "word") |>
-  group_by(doc_id) |>
-  summarise(sentiment = mean(value), n_sentiment_words = n())
+*!!! Now it's your turn:*
 
-sentiment_doc |>
-  left_join(corpus_sample, by = "doc_id") |>
-  arrange(sentiment) |>
-  select(sentiment, text) |>
-  slice(c(1:3, (n() - 2):n()))   # three most negative and three most positive documents
-```
-
-A **domain-specific dictionary** (gazetteer) built from the theory of your construct:
-
-```{r}
-gazetteer <- tribble(
-  ~term, ~category,
-  "battery",          "hardware",
-  "camera",           "hardware",
-  "screen",           "hardware",
-  "display",          "hardware",
-  "speaker",          "hardware",
-  "storage",          "hardware",
-  "charger",          "hardware",
-  "signal",           "connectivity",
-  "wifi",             "connectivity",
-  "bluetooth",        "connectivity",
-  "sim",              "connectivity",
-  "price",            "value and service",
-  "shipping",         "value and service",
-  "seller",           "value and service",
-  "warranty",         "value and service",
-  "refund",           "value and service"
-)
-
-matches <- corpus_sample |>
-  select(doc_id, text) |>
-  mutate(text = str_to_lower(text)) |>
-  cross_join(gazetteer) |>
-  filter(str_detect(text, paste0("\\b", term, "\\b"))) |>
-  select(-text)
-
-matches |> count(category, term, sort = TRUE)
-```
-
-**Convergent validity.** The star rating is an external indicator of satisfaction: a valid sentiment measure should correlate with it.
-
-```{r}
-sentiment_doc |>
-  left_join(corpus_sample, by = "doc_id") |>
-  summarise(correlation_with_rating = cor(sentiment, rating, use = "complete.obs"))
-
-sentiment_doc |>
-  left_join(corpus_sample, by = "doc_id") |>
-  ggplot(aes(factor(rating), sentiment)) +
-  geom_boxplot() +
-  labs(x = "Star rating", y = "Text sentiment (AFINN)")
-```
-
-### 3b. Transformer-based zero-shot classification
-
-Zero-shot classification uses a pre-trained transformer (from Hugging Face) to assign documents to **labels you define in natural language**, without training data. The model (`facebook/bart-large-mnli`, about 1.6 GB) is downloaded the first time.
-
-```{r}
-library(reticulate)
-# If needed: use_python("path/to/your/anaconda3/python", required = TRUE)
-
-transformers <- import("transformers")
-classifier <- transformers$pipeline("zero-shot-classification", model = "facebook/bart-large-mnli")
-
-labels <- c("battery", "camera", "screen", "price and value", "delivery and seller", "performance and software")
-
-# Transformers are slow on a laptop CPU: start with a small sample
-zs_results <- corpus_sample |>
-  slice_head(n = 50) |>
-  mutate(predicted = map_chr(text, \(x) {
-    out <- classifier(str_trunc(x, 1500), candidate_labels = labels)
-    out$labels[[1]]
-  }))
-
-zs_results |> count(predicted, sort = TRUE)
-zs_results |> select(predicted, text) |> head(10)
-```
-
-### 3c. Optional — BERTopic
-
-BERTopic clusters documents using transformer embeddings: compare its topics with the LDA topics of Assignment 2.
-
-```{r}
-#| eval: false
-bertopic <- import("bertopic")
-topic_model <- bertopic$BERTopic(language = "english", min_topic_size = 10L)
-fit <- topic_model$fit_transform(corpus_sample$text)
-topic_model$get_topic_info() |> as_tibble()
-```
-
-**✍️ Now it's your turn** — Extend the gazetteer with the attributes relevant to your research question and compare attribute mentions in positive and negative reviews. Do the dictionary and the transformer agree? Which one is closer to the **definition** of your construct?
+**Assignment 3** – Based on the processed reviews from Assignment 1, apply topic modelling to uncover the main themes in user feedback on smartphones and interpret the results.
 
 ```{r}
 
 ```
 
-## Assignment 4: Large Language Models for Content Analysis — and their Validation
+## Assignment 4: *Sentiment Analysis on User Reviews*
 
-LLMs can annotate text following a **codebook**, like a human coder. Their output, however, must be **validated** against human judgement before it can be used as a measure.
+After exploring linguistic patterns, similar reviews and key topics, this assignment focuses on analyzing the **emotional tone** of the feedback through a **review-level sentiment analysis**.
 
-**Task.** Classify each review according to the **main product attribute** the customer discusses.
+The goal is to assess **how polarized the reviews are** by measuring the distribution of **positive, negative, and neutral sentiments**. This helps us understand the overall satisfaction of users, detect strong emotional responses, and identify which products or features tend to trigger particularly positive or negative opinions.
 
-### Step 1 — Human coding of a validation sample
+In this assignment, you will: (1) Apply sentiment analysis techniques to classify each review as positive, negative, or neutral; (2) Analyze the overall sentiment distribution across the dataset to evaluate user satisfaction; (3) Identify and examine the most positive and the most negative reviews to understand the reasons behind extreme reactions.
 
-```{r}
-set.seed(2026)
-validation_sample <- corpus_sample |> slice_sample(n = 30) |> select(doc_id, text)
-write_csv(validation_sample, "validation_sample_to_code.csv")
-```
+The dataset also contains the **star rating** given by each user: compare it with the sentiment you measured. Do they agree? When do they diverge?
 
-Open `validation_sample_to_code.csv` (e.g., in Excel). **Two members of the group, independently**, add a column (`coder_1`, `coder_2`) with one of the categories of the codebook below. Save the file as `validation_sample_coded.csv`.
+*!!! Now it's your turn:*
 
-### Step 2 — LLM coding with the same codebook
-
-```{r}
-#| eval: false
-library(ellmer)
-
-codebook <- "You are an expert coder in marketing research. Read the customer review of a smartphone and classify it by the MAIN product attribute it discusses. Answer with ONLY one of these labels: battery, camera, screen, price and value, delivery and seller, performance and software, other."
-
-llm_code <- function(x) {
-  # API-based model: requires an OPENAI_API_KEY in your .Renviron (the instructors will tell you which key to use)
-  chat <- chat_openai(model = "gpt-4.1-mini", system_prompt = codebook)
-  # Free local alternative with Ollama (https://ollama.com):
-  # chat <- chat_ollama(model = "llama3.2", system_prompt = codebook)
-  str_trim(as.character(chat$chat(x)))
-}
-
-llm_results <- validation_sample |>
-  mutate(llm = map_chr(text, llm_code))
-
-llm_results |> count(llm, sort = TRUE)
-```
-
-### Step 3 — Agreement between humans and between humans and the LLM
-
-```{r}
-#| eval: false
-library(irr)
-
-coded <- read_csv("validation_sample_coded.csv", col_types = cols(doc_id = col_character())) |>
-  left_join(llm_results |> select(doc_id, llm), by = "doc_id")
-
-kappa2(coded[, c("coder_1", "coder_2")])   # reliability: human vs human
-kappa2(coded[, c("coder_1", "llm")])       # validity: human vs LLM
-mean(coded$coder_1 == coded$llm)          # simple percentage agreement
-
-# Where do humans and the LLM disagree?
-coded |> filter(coder_1 != llm) |> select(text, coder_1, coder_2, llm)
-```
-
-**✍️ Now it's your turn** — Is the LLM agreement with humans close to the agreement between humans? Revise the codebook once and re-run: does the agreement change? Compare the LLM labels with the zero-shot labels of Assignment 3b.
+**Assignment 4** – Apply sentiment analysis to the user reviews to assess their polarity, identify the most positive and most negative entries for deeper insight into consumer reactions, and compare the measured sentiment with the star ratings.
 
 ```{r}
 
 ```
-
-## Assignment 5: Rigour and Reporting
-
-A text-based measure is credible only if its **validity**, **reliability** and **reproducibility** are documented. Use the analyses of the previous assignments to complete the checklist and answer your research question.
-
-| Criterion | Question | Your evidence |
-|---|---|---|
-| Construct validity | Does the measure capture the construct as defined in Assignment 0? | |
-| Content / face validity | Do the top-scored documents look right to an expert reader? | |
-| Convergent validity | Does the measure correlate with an external indicator (e.g., star rating)? | |
-| Reliability | Agreement between coders, between methods, and across seeds or `k`? | |
-| Reproducibility | Are sample, seed, preprocessing choices, model names, prompts, package versions and dates reported? | |
-| Limitations and bias | Which biases come from the data source, the sample or the model? | |
-
-```{r}
-# Report the computational environment
-sessionInfo()
-```
-
-**✍️ Now it's your turn** — Write a short answer (max. 300 words) to your research question, supported by the evidence produced in the notebook, and prepare **3 slides** for the final discussion.
