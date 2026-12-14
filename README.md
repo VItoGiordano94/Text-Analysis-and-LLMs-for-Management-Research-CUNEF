@@ -43,16 +43,6 @@ The course runs over **two days**. Sessions marked with a red dot are **hands-on
   <img src="Programme%20framed%20-%20Text%20Analysis%20and%20LLMs%20for%20Management%20Research.png" alt="Programme of the course Text Analysis and Large Language Models for Management Research" width="700">
 </p>
 
-## Repository Structure
-
-```
-├── Programme framed - ….png → programme of the course
-├── How to Prepare - ….pdf   → what to install before the course
-├── Setup/        → how to prepare: software, packages, Python environment, setup check
-├── Lessons/      → slides of the lectures (PDF)
-└── Exercises/    → tweet exercises (PDF) and the Project Work on smartphone reviews (Quarto notebook + dataset)
-```
-
 ## Getting Started
 
 1. **Before the course**, follow the instructions in [`Setup/`](Setup/) to install R, RStudio, the required R packages and the Python environment, then run `Setup/check_setup.R`.
